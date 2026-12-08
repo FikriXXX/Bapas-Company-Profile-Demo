@@ -1,0 +1,21 @@
+# Robots.txt for Bapas Kelas I Jakarta Timur/Utara
+# Protection against indexing of administrative and sensitive internal endpoints
+
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /config/
+Disallow: /logs/
+Disallow: /backups/
+Disallow: /scripts/
+Disallow: /uploads/
+
+# Allow public informational pages
+Allow: /
+Allow: /profil
+Allow: /layanan
+Allow: /kontak
+Allow: /informasi-publik
+Allow: /pengaduan
+
+Sitemap: https://bapasjakarta.kemenimipas.go.id/sitemap.xml

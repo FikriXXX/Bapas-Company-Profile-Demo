@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detail Alur Layanan Litmas - Bapas Jakarta Timur/Utara</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#755b00",
+                      "secondary-fixed": "#ffe08e",
+                      "secondary-container": "#fed255",
+                      "surface-tint": "#4d5e85",
+                      "inverse-primary": "#b5c6f3",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#eff1f4",
+                      "primary-fixed-dim": "#b5c6f3",
+                      "surface": "#f7f9fc",
+                      "on-primary-container": "#7586b0",
+                      "tertiary-fixed": "#d9e3fb",
+                      "error-container": "#ffdad6",
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#3d475a",
+                      "on-primary-fixed-variant": "#35466c",
+                      "surface-container": "#eceef1",
+                      "primary-container": "#0a1e42",
+                      "on-primary-fixed": "#051a3e",
+                      "border-subtle": "#D0D5DD",
+                      "on-error-container": "#93000a",
+                      "inverse-surface": "#2d3133",
+                      "surface-white": "#FFFFFF",
+                      "surface-container-low": "#f2f4f7",
+                      "on-background": "#191c1e",
+                      "text-primary": "#101828",
+                      "on-secondary-fixed-variant": "#584400",
+                      "tertiary": "#000616",
+                      "error": "#ba1a1a",
+                      "on-secondary-container": "#735a00",
+                      "surface-bright": "#f7f9fc",
+                      "on-tertiary-fixed": "#111c2d",
+                      "primary": "#00061a",
+                      "surface-container-highest": "#e0e3e6",
+                      "surface-dim": "#d8dadd",
+                      "tertiary-container": "#151f31",
+                      "primary-fixed": "#d9e2ff",
+                      "surface-variant": "#e0e3e6",
+                      "on-surface": "#191c1e",
+                      "on-tertiary-container": "#7d879d",
+                      "on-surface-variant": "#44464e",
+                      "on-secondary-fixed": "#241a00",
+                      "secondary-fixed-dim": "#ecc246",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#bdc7de",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#c5c6cf",
+                      "outline": "#75777f",
+                      "surface-container-high": "#e6e8eb",
+                      "background": "#f7f9fc"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "section-gap": "96px",
+                      "margin-desktop": "64px",
+                      "component-gap": "24px",
+                      "margin-mobile": "16px",
+                      "container-max": "1280px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-xl-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "headline-xl": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-xl-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-xl": [
+                              "36px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "30px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+      </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface-container-lowest dark:bg-surface-container-lowest docked full-width top-0 border-b border-border-subtle flat no shadows sticky z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto h-20">
+<!-- Brand -->
+<a class="text-headline-md font-headline-md font-extrabold text-primary dark:text-on-primary-fixed flex items-center gap-2" href="#">
+                Bapas Jakarta
+            </a>
+<!-- Navigation Links (Desktop) -->
+<ul class="hidden md:flex space-x-8 items-center">
+<li><a class="text-on-surface-variant font-label-lg hover:text-primary hover:text-secondary-fixed-dim transition-colors duration-200" href="#">Profil</a></li>
+<li><a class="text-primary font-bold border-b-2 border-secondary pb-1 text-label-lg hover:text-secondary-fixed-dim transition-colors duration-200" href="#">Layanan</a></li>
+<li><a class="text-on-surface-variant font-label-lg hover:text-primary hover:text-secondary-fixed-dim transition-colors duration-200" href="#">Informasi Publik</a></li>
+<li><a class="text-on-surface-variant font-label-lg hover:text-primary hover:text-secondary-fixed-dim transition-colors duration-200" href="#">Publikasi</a></li>
+<li><a class="text-on-surface-variant font-label-lg hover:text-primary hover:text-secondary-fixed-dim transition-colors duration-200" href="#">Pengaduan</a></li>
+<li><a class="text-on-surface-variant font-label-lg hover:text-primary hover:text-secondary-fixed-dim transition-colors duration-200" href="#">Kontak</a></li>
+</ul>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4 text-primary dark:text-inverse-primary">
+<button class="hover:text-secondary-fixed-dim transition-colors duration-200 opacity-80 scale-95 transition-all duration-150 p-2 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</button>
+<button class="hover:text-secondary-fixed-dim transition-colors duration-200 opacity-80 scale-95 transition-all duration-150 p-2 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden p-2 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="bg-primary-container text-on-primary py-section-gap px-margin-mobile md:px-margin-desktop relative overflow-hidden">
+<!-- Decorative Background Pattern (Optional subtle effect) -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-component-gap items-center relative z-10">
+<div class="space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-white/10 border border-surface-white/20 text-label-sm font-label-sm text-secondary-fixed">
+<span class="material-symbols-outlined text-[16px]" data-icon="menu_book">menu_book</span>
+                        Informasi Layanan Utama
+                    </div>
+<h1 class="text-display-lg font-display-lg text-surface-white">Detail Alur Layanan Litmas</h1>
+<p class="text-body-lg font-body-lg text-on-primary-container max-w-xl">
+                        Penelitian Kemasyarakatan (Litmas) adalah kegiatan penelitian untuk mengetahui latar belakang kehidupan Warga Binaan Pemasyarakatan yang dilaksanakan oleh Pembimbing Kemasyarakatan guna keperluan sistem peradilan pidana dan program pembinaan atau pembimbingan.
+                    </p>
+</div>
+<div class="hidden md:block relative h-96 w-full rounded-xl overflow-hidden shadow-2xl border border-surface-white/10">
+<img alt="Litmas Consultation" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1VAxtiRpGVdBdZb90uULKGQmzkRa6IrmUuvwWA2PVP9Ma0SWHA9UTOe0a7qF8nBjD6TDewgh43fuurnihhewh7M-ASSgV7G9FKATDeGi8AwzDiNjG7fU0K0BtdV16SdT6_kjfF4bn3aGP9StAMTgjY8axwcpmcMfsfumWGZnvWudS_CQxKt4M-BVxI_gSVGo6b8YnH5pNHCaiMSU-bL4B8c9xnsOCpHBAU6YLlm5GLmqgQvh4td6-jtyDU"/>
+</div>
+</div>
+</section>
+<!-- Main Flow & Requirements Layout -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left Column: The Vertical Timeline Flow -->
+<div class="lg:col-span-8 space-y-12">
+<div class="space-y-4">
+<h2 class="text-headline-xl font-headline-xl text-primary">Proses &amp; Tahapan Pelaksanaan</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Berikut adalah langkah-langkah standar dalam proses penyusunan laporan Penelitian Kemasyarakatan (Litmas) di Bapas Jakarta Timur/Utara.</p>
+</div>
+<div class="relative border-l-2 border-border-subtle ml-6 space-y-12">
+<!-- Step 1 -->
+<div class="relative pl-10 group">
+<div class="absolute -left-[21px] top-1 w-10 h-10 rounded-full bg-surface-white border-2 border-primary flex items-center justify-center text-primary font-bold shadow-sm transition-transform group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+                            1
+                        </div>
+<div class="bg-surface-white p-8 rounded-xl border border-border-subtle shadow-[0_4px_12px_rgba(10,30,66,0.05)] transition-shadow hover:shadow-[0_8px_24px_rgba(10,30,66,0.1)]">
+<h3 class="text-headline-md font-headline-md text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="inbox">inbox</span>
+                                Penerimaan Permintaan
+                            </h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                                Bapas menerima surat permintaan resmi pembuatan Litmas dari instansi terkait (Kepolisian, Kejaksaan, Pengadilan, Rutan, atau Lapas). Surat ini kemudian diregistrasi dalam sistem administrasi Bapas.
+                            </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative pl-10 group">
+<div class="absolute -left-[21px] top-1 w-10 h-10 rounded-full bg-surface-white border-2 border-primary flex items-center justify-center text-primary font-bold shadow-sm transition-transform group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+                            2
+                        </div>
+<div class="bg-surface-white p-8 rounded-xl border border-border-subtle shadow-[0_4px_12px_rgba(10,30,66,0.05)] transition-shadow hover:shadow-[0_8px_24px_rgba(10,30,66,0.1)]">
+<h3 class="text-headline-md font-headline-md text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="assignment_ind">assignment_ind</span>
+                                Penunjukan Pembimbing Kemasyarakatan
+                            </h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                                Kepala Bapas mendisposisikan surat permintaan kepada Kepala Sub Seksi terkait, yang kemudian menunjuk Pembimbing Kemasyarakatan (PK) yang berkompeten untuk menangani kasus tersebut dan menyusun laporan Litmas.
+                            </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative pl-10 group">
+<div class="absolute -left-[21px] top-1 w-10 h-10 rounded-full bg-surface-white border-2 border-primary flex items-center justify-center text-primary font-bold shadow-sm transition-transform group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+                            3
+                        </div>
+<div class="bg-surface-white p-8 rounded-xl border border-border-subtle shadow-[0_4px_12px_rgba(10,30,66,0.05)] transition-shadow hover:shadow-[0_8px_24px_rgba(10,30,66,0.1)]">
+<h3 class="text-headline-md font-headline-md text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="record_voice_over">record_voice_over</span>
+                                Pengumpulan Data &amp; Wawancara
+                            </h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                                PK melakukan observasi, wawancara mendalam, dan pengumpulan data secara langsung dengan Klien, keluarga Klien, korban, tokoh masyarakat, serta pihak-pihak terkait lainnya untuk mendapatkan gambaran komprehensif.
+                            </p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative pl-10 group">
+<div class="absolute -left-[21px] top-1 w-10 h-10 rounded-full bg-surface-white border-2 border-primary flex items-center justify-center text-primary font-bold shadow-sm transition-transform group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+                            4
+                        </div>
+<div class="bg-surface-white p-8 rounded-xl border border-border-subtle shadow-[0_4px_12px_rgba(10,30,66,0.05)] transition-shadow hover:shadow-[0_8px_24px_rgba(10,30,66,0.1)]">
+<h3 class="text-headline-md font-headline-md text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="gavel">gavel</span>
+                                Sidang Tim Pengamat Pemasyarakatan
+                            </h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                                Hasil draf Litmas yang disusun oleh PK akan dipresentasikan dan dibahas dalam Sidang Tim Pengamat Pemasyarakatan (TPP) internal Bapas untuk dinilai kelayakan, objektivitas, dan ketepatan rekomendasinya sebelum disahkan.
+                            </p>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="relative pl-10 group">
+<div class="absolute -left-[21px] top-1 w-10 h-10 rounded-full bg-secondary-fixed border-2 border-secondary-fixed flex items-center justify-center text-primary font-bold shadow-md">
+<span class="material-symbols-outlined" data-icon="check">check</span>
+</div>
+<div class="bg-surface-white p-8 rounded-xl border-2 border-secondary-fixed/50 shadow-[0_4px_12px_rgba(10,30,66,0.05)]">
+<h3 class="text-headline-md font-headline-md text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="send">send</span>
+                                Penyerahan Hasil Litmas
+                            </h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                                Laporan Litmas final yang telah disetujui dan ditandatangani oleh Kepala Bapas diserahkan kembali kepada instansi peminta untuk digunakan sebagai bahan pertimbangan dalam pengambilan keputusan hukum atau program pembinaan.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sticky Sidebar for Documents -->
+<div class="lg:col-span-4">
+<div class="sticky top-28 space-y-6">
+<div class="bg-surface-white rounded-xl border border-border-subtle overflow-hidden shadow-sm">
+<div class="bg-primary-container px-6 py-4">
+<h3 class="text-headline-md font-headline-md text-surface-white flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="folder_open">folder_open</span>
+                                Persyaratan Dokumen
+                            </h3>
+</div>
+<div class="p-6 space-y-4">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-2">Dokumen umum yang perlu disiapkan oleh pihak keluarga/penjamin saat wawancara Litmas:</p>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5 text-[20px]" data-icon="task_alt">task_alt</span>
+<span class="text-body-md font-body-md text-on-surface">Surat Permintaan Resmi dari Instansi Terkait (Polisi/Jaksa/Hakim/Lapas)</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5 text-[20px]" data-icon="task_alt">task_alt</span>
+<span class="text-body-md font-body-md text-on-surface">Fotokopi Kartu Tanda Penduduk (KTP) Klien &amp; Penjamin</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5 text-[20px]" data-icon="task_alt">task_alt</span>
+<span class="text-body-md font-body-md text-on-surface">Fotokopi Kartu Keluarga (KK) Klien &amp; Penjamin</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5 text-[20px]" data-icon="task_alt">task_alt</span>
+<span class="text-body-md font-body-md text-on-surface">Surat Keterangan Domisili dari Kelurahan (Jika alamat domisili berbeda dengan KTP)</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5 text-[20px]" data-icon="task_alt">task_alt</span>
+<span class="text-body-md font-body-md text-on-surface">Pasfoto Berwarna terbaru (ukuran 4x6)</span>
+</li>
+</ul>
+<div class="mt-6 p-4 bg-tertiary-fixed/30 rounded-lg border border-tertiary-fixed border-l-4 border-l-primary">
+<p class="text-label-sm font-label-sm text-on-surface-variant flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="info">info</span>
+                                    Catatan: Persyaratan spesifik dapat berbeda tergantung jenis Litmas (Anak Berhadapan dengan Hukum, Integrasi, dsb).
+                                </p>
+</div>
+</div>
+</div>
+<!-- Assistance CTA -->
+<div class="bg-surface-white rounded-xl border border-border-subtle p-6 shadow-sm text-center">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-full flex items-center justify-center mx-auto mb-4 text-primary">
+<span class="material-symbols-outlined" data-icon="help_center">help_center</span>
+</div>
+<h4 class="text-headline-md font-headline-md text-primary mb-2">Butuh Bantuan?</h4>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6">Jika Anda memiliki pertanyaan terkait persyaratan atau proses layanan Litmas.</p>
+<a class="inline-flex items-center justify-center w-full px-6 py-3 bg-primary text-on-primary font-label-lg rounded-lg hover:bg-primary-fixed-variant transition-colors" href="#">
+                            Hubungi Kami
+                        </a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-container dark:bg-primary-container text-on-primary dark:text-on-primary-container full-width bg-[#0A1E42]" id="kontak"><div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop"><div class="h-[1px] w-full bg-on-primary-fixed-variant opacity-20"></div></div><div class="w-full px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-component-gap py-16"><div class="md:col-span-2"><div class="flex items-center gap-3 mb-6"><img alt="Bapas Logo" class="h-12 w-auto brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO-Dfi-y2FYKOZ1Aj4dL__Sf6gskxDorLqY4-Dd7JErEXDoAUx7tbetscDugdZgBeAKV5GLqN99aPVIdBGg5rJ656BX6Ws8-Yvgya_O7RQWFjqmCi8x4Tikw0nOgixTB4RKsNsYxE27iyVn7wsFNpC-9OvlBDHobsjyaRhmj_bYYczVUoe3hS0swQJ5oVngGlVzYByvDh9Bd_-Ajo01JYGyEBprlsBT7mjS2o3h18Sizvl0Wy6Cj9SH9X5Tc3VbOikPw"/><span class="text-headline-md font-headline-md font-bold text-on-primary">Bapas Jakarta Timur/Utara</span></div><p class="text-body-md font-body-md text-on-primary-container/80 mb-6 max-w-sm">Memberikan pelayanan bimbingan kemasyarakatan yang profesional, akuntabel, sinergi, transparan, dan inovatif.</p><div class="flex gap-4"><a class="w-10 h-10 rounded-full bg-on-primary-fixed-variant flex items-center justify-center hover:bg-secondary hover:text-primary transition-colors cursor-pointer" href="#"><span class="material-symbols-outlined text-[20px]">share</span></a><a class="w-10 h-10 rounded-full bg-on-primary-fixed-variant flex items-center justify-center hover:bg-secondary hover:text-primary transition-colors cursor-pointer" href="mailto:bapasjaktimut.dki@gmail.com"><span class="material-symbols-outlined text-[20px]">mail</span></a></div></div><div class="md:col-span-2"><h4 class="text-headline-md font-headline-md text-on-primary mb-6 border-b border-on-primary-fixed-variant pb-2">Akses Layanan &amp; Informasi Online</h4><div class="grid grid-cols-2 gap-x-4 gap-y-3"><a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#silimbat"><span class="material-symbols-outlined text-[16px]">chevron_right</span> SILIMBAT</a><a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#pengaduan-online"><span class="material-symbols-outlined text-[16px]">chevron_right</span> Pengaduan Online</a><a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#jadwal"><span class="material-symbols-outlined text-[16px]">chevron_right</span> Jadwal Bimbingan</a><a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#faq"><span class="material-symbols-outlined text-[16px]">chevron_right</span> FAQ</a><a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#ppid"><span class="material-symbols-outlined text-[16px]">chevron_right</span> PPID</a><a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#maklumat"><span class="material-symbols-outlined text-[16px]">chevron_right</span> Maklumat Pelayanan</a><a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#regulasi"><span class="material-symbols-outlined text-[16px]">chevron_right</span> Regulasi &amp; Dasar Hukum</a><a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#survei"><span class="material-symbols-outlined text-[16px]">chevron_right</span> Survei Kepuasan Masyarakat</a></div></div></div><div class="bg-primary py-4 px-margin-mobile md:px-margin-desktop text-center"><span class="text-label-sm font-label-sm text-on-primary-container/60">© 2024 Balai Pemasyarakatan Jakarta Timur/Utara. Hak Cipta Dilindungi.</span></div></footer>
+</body></html>

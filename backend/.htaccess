@@ -1,0 +1,108 @@
+# ==============================================================================
+# BAPAS JAKARTA TIMUR/UTARA - PRODUCTION APACHE HARDENING & SPEED OPTIMIZATION
+# ==============================================================================
+
+# 1. Disable Directory Listing & MultiViews
+Options -Indexes -MultiViews
+
+# 2. Hide Server Signature
+ServerSignature Off
+
+# 3. Block Sensitive Files, Dotfiles, and Development Assets
+<FilesMatch "(?i)(\.env|\.git|\.gitignore|\.sql|\.log|\.md|security_keys\.php|database\.php|package\.json|package-lock\.json|composer\.json|\.bak|\.old|\.orig|\.swp|\.lock|\.example|\.key|\.pem|\.enc|\.conf|\.ini|\.sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Deny,Allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 4. Block Direct Access to Internal Directories
+# 3b. Tolak PATH_INFO (mis. /admin/akun.php/x.css): tidak ada halaman yang memakainya dan perilaku
+#     SCRIPT_NAME/PATH_INFO berbeda antar server. PHP juga menolaknya (rejectPathInfo()).
+AcceptPathInfo Off
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule \.php/ - [F,L,NC]
+    RewriteRule ^(config|backups|logs|scripts|storage|legacy_templates)(/|$) - [F,L,NC]
+    # Dotfiles (.env, .git/...) kecuali verifikasi sertifikat
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+    # Include files must only be loaded via require, never requested directly
+    RewriteRule ^admin/includes/.+\.php$ - [F,L,NC]
+
+    # Fallback SPA: /profil, /berita/... dilayani index.html hasil build frontend
+    RewriteCond %{REQUEST_URI} !^/(api|admin|uploads)(/|$)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{DOCUMENT_ROOT}/index.html -f
+    RewriteRule ^ /index.html [L]
+</IfModule>
+
+# 4b. (Opsional) Batasi /admin ke IP kantor/VPN. Hapus tanda # lalu isi IP.
+#     Berlaku di Apache 2.4. Di balik Cloudflare/proxy, pastikan IP asli terbaca
+#     (lihat TRUSTED_PROXIES) atau gunakan ADMIN_ALLOWED_IPS di .env.
+# <If "%{REQUEST_URI} =~ m#^/admin(/|$)#">
+#     Require ip 103.0.0.1 182.0.0.0/24
+# </If>
+
+# 5. Enable GZIP / Deflate Compression (Text, CSS, JS, JSON, SVG)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# 6. Browser Caching & Long-term Asset Cache (Expires Headers)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType video/mp4 "access plus 1 year"
+    ExpiresByType video/webm "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# 7. Security Response Headers (mod_headers)
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+    Header always set X-Frame-Options "DENY"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=()"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=HTTPS
+    # CSP: satu respons = satu CSP. Di sini HANYA untuk halaman publik (*.html hasil
+    # build React). Halaman PHP (/admin, /api) mengirim CSP bernonce sendiri dari
+    # config/security.php; jangan tambah CSP Apache untuk berkas .php. Berkas
+    # nginx.conf.example menerapkan pembagian yang sama.
+    <FilesMatch "(?i)\.html$">
+        Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; media-src 'self'; frame-src https://www.google.com https://maps.google.com https://challenges.cloudflare.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    </FilesMatch>
+</IfModule>
+
+# 8. Character Encoding & MIME Types
+AddDefaultCharset UTF-8
+<IfModule mod_mime.c>
+    AddType image/webp .webp
+    AddType video/mp4 .mp4
+    AddType video/webm .webm
+    AddType application/json .json
+    AddType font/woff2 .woff2
+</IfModule>

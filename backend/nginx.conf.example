@@ -1,0 +1,190 @@
+# ==============================================================================
+# BAPAS JAKARTA TIMUR/UTARA - PRODUCTION NGINX CONFIGURATION (Example)
+# /etc/nginx/sites-available/bapas
+# ==============================================================================
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name bapasjakarta.kemenimipas.go.id www.bapasjakarta.kemenimipas.go.id;
+
+    # Enforce HTTP to HTTPS redirect
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name bapasjakarta.kemenimipas.go.id www.bapasjakarta.kemenimipas.go.id;
+
+    root /var/www/bapas;
+    index index.html index.php;
+
+    # SSL Certificates (Let's Encrypt / Certbot)
+    ssl_certificate /etc/letsencrypt/live/bapasjakarta.kemenimipas.go.id/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/bapasjakarta.kemenimipas.go.id/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+    ssl_prefer_server_ciphers on;
+
+    # Server Hardening & Hide Signatures
+    server_tokens off;
+
+    # Batas unggahan: harus >= post_max_size di php.ini (php.ini.example: 24M).
+    # Bila nilainya berbeda, yang terkecil yang berlaku dan pengguna mendapat galat
+    # 413 (nginx) atau unggahan kosong (PHP).
+    client_max_body_size 24m;
+
+    # Security Headers
+    add_header X-Frame-Options "DENY" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=()" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+    # CSP SENGAJA tidak dipasang di tingkat server. Satu respons = satu CSP:
+    #   - Halaman PHP (/admin, /api): PHP mengirim CSP sendiri (bernonce, sumber
+    #     lihat config/security.php). Jangan tambah CSP nginx untuk respons PHP;
+    #     dua CSP berarti keduanya berlaku sekaligus dan nonce bisa tertolak.
+    #   - Halaman publik (index.html hasil build React): CSP di "location = /index.html".
+    #   - /uploads/: CSP sandbox di "location ^~ /uploads/".
+
+    # PATH_INFO ditolak di mana pun (mis. /admin/akun.php/x.css): tidak ada halaman yang memakainya,
+    # dan perilaku SCRIPT_NAME/PATH_INFO berbeda antar server. PHP juga menolaknya (rejectPathInfo()).
+    # Harus berada SEBELUM location PHP; regex location diperiksa berurutan.
+    location ~* \.php/ {
+        return 404;
+    }
+
+    # Deny access to sensitive files and directories
+    # 1) Semua berkas/folder berawalan titik (.env, .git/config, ...)
+    location ~ /\.(?!well-known/) {
+        deny all;
+        return 404;
+    }
+
+    # 2) Berkas cadangan, log, catatan, dan contoh konfigurasi
+    #    Daftar ini harus sama dengan FilesMatch di .htaccess.
+    location ~* \.(sql|log|md|bak|old|orig|swp|lock|example|key|pem|enc|conf|ini|sh|env)$ {
+        deny all;
+        return 404;
+    }
+
+    #    Berkas konfigurasi/pengembangan berdasarkan nama (sama dengan .htaccess)
+    location ~* /(security_keys\.php|database\.php|package\.json|package-lock\.json|composer\.json)$ {
+        deny all;
+        return 404;
+    }
+
+    location ~* ^/(config|backups|logs|scripts|storage|legacy_templates)(/|$) {
+        deny all;
+        return 404;
+    }
+
+    # Uploads directory: Static files only, execute NO php scripts
+    location ^~ /uploads/ {
+        location ~ \.php$ {
+            deny all;
+            return 404;
+        }
+        # add_header di dalam location menggantikan semua header level server,
+        # sehingga header keamanan harus ditulis ulang di sini.
+        add_header X-Frame-Options "DENY" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+        add_header Content-Security-Policy "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox" always;
+        try_files $uri =404;
+    }
+
+    # (Opsional) Batasi /admin ke IP kantor/VPN: hapus tanda # lalu isi IP.
+    # PENTING di belakang Cloudflare: tanpa real_ip, nginx melihat IP Cloudflare
+    # sehingga allow/deny salah sasaran. Aktifkan di blok server (atau http) dan
+    # daftar IP Cloudflare di https://www.cloudflare.com/ips/ (perbarui berkala):
+    #   set_real_ip_from 173.245.48.0/20;   # ...tambahkan semua rentang IPv4 & IPv6
+    #   real_ip_header   CF-Connecting-IP;
+    #   real_ip_recursive on;
+    # Jangan aktifkan real_ip_header bila server TIDAK di belakang Cloudflare
+    # (header bisa dipalsukan). Isi juga TRUSTED_PROXIES dan TRUST_CF_CONNECTING_IP
+    # di .env agar aplikasi membaca IP yang sama.
+    # Blok ini harus berada SEBELUM "location ~ \.php$" dan meneruskan ke PHP
+    # sendiri, karena regex location PHP di bawah akan menang atas prefix biasa.
+    # location ^~ /admin/ {
+    #     allow 103.0.0.1;
+    #     allow 182.0.0.0/24;
+    #     deny all;
+    #     location ~ \.php$ {
+    #         include snippets/fastcgi-php.conf;
+    #         fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
+    #         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    #         include fastcgi_params;
+    #         fastcgi_hide_header X-Powered-By;
+    #         fastcgi_hide_header X-Frame-Options;
+    #         fastcgi_hide_header X-Content-Type-Options;
+    #         fastcgi_hide_header Referrer-Policy;
+    #         fastcgi_hide_header Permissions-Policy;
+    #         fastcgi_hide_header Strict-Transport-Security;
+    #     }
+    # }
+
+    # Include files are never entry points
+    location ~* ^/admin/includes/.+\.php$ {
+        deny all;
+        return 404;
+    }
+
+    # Static Assets & Video Caching
+    location ~* \.(jpg|jpeg|png|gif|ico|css|js|webp|svg|mp4|webm|woff|woff2|ttf)$ {
+        # Tanpa add_header agar header keamanan level server tetap berlaku;
+        # "expires" sudah mengirim Cache-Control.
+        expires 30d;
+    }
+
+    # Halaman publik (hasil build React) memakai CSP tanpa skrip inline.
+    # add_header di sini menggantikan header level server, jadi ditulis lengkap.
+    location = /index.html {
+        add_header X-Frame-Options "DENY" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=()" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; media-src 'self'; frame-src https://www.google.com https://maps.google.com https://challenges.cloudflare.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" always;
+    }
+
+    # Formulir pengaduan: alamat IP pelapor tidak dicatat di log akses
+    location = /api/pengaduan.php {
+        access_log off;
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+        fastcgi_hide_header X-Powered-By;
+        # Header di bawah sudah dipasang nginx (tingkat server); sembunyikan versi PHP
+        # agar tidak terkirim dobel. CSP TIDAK disembunyikan: itu milik PHP.
+        fastcgi_hide_header X-Frame-Options;
+        fastcgi_hide_header X-Content-Type-Options;
+        fastcgi_hide_header Referrer-Policy;
+        fastcgi_hide_header Permissions-Policy;
+        fastcgi_hide_header Strict-Transport-Security;
+    }
+
+    # SPA Frontend Fallback
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Admin Panel & PHP Processing
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+        fastcgi_hide_header X-Powered-By;
+        # Header di bawah sudah dipasang nginx (tingkat server); sembunyikan versi PHP
+        # agar tidak terkirim dobel. CSP TIDAK disembunyikan: itu milik PHP.
+        fastcgi_hide_header X-Frame-Options;
+        fastcgi_hide_header X-Content-Type-Options;
+        fastcgi_hide_header Referrer-Policy;
+        fastcgi_hide_header Permissions-Policy;
+        fastcgi_hide_header Strict-Transport-Security;
+    }
+}

@@ -1,0 +1,52 @@
+# Environment & Secrets
+.env
+.env.local
+.env.production
+.env.development
+backend/.env
+backend/.env.local
+backend/config/security_keys.php
+backend/config/security_keys.php.*
+
+# Backups & Logs
+backups/
+*.old
+backend/backups/*.sql
+backups/db/
+backups/sebelum-fix-*/
+
+# Arsip unggahan yang sudah diganti
+backend/storage/
+backend/logs/*.log
+backend/logs/*.txt
+
+# User Uploads
+backend/uploads/*
+!backend/uploads/.htaccess
+!backend/uploads/index.html
+
+# Aset admin hasil build WAJIB ikut di-commit (server produksi tidak punya Node):
+# backend/admin/assets/admin.css, preview.css, dan fonts/. Jangan ditambahkan di sini.
+# Uji lokal nginx (dihasilkan oleh dev-nginx/prepare.mjs; berisi rahasia acak)
+dev-nginx/www/
+dev-nginx/.env
+dev-nginx/nginx/default.conf
+dev-nginx/php/99-bapas.ini
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+vendor/
+
+# Build outputs & Cache
+dist/
+frontend/dist/
+.vite/
+frontend/.vite/
+.cache/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

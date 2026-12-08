@@ -1,0 +1,5 @@
+# Dihasilkan oleh prepare.mjs; berisi kata sandi acak khusus uji lokal
+.env
+www/
+nginx/default.conf
+php/99-bapas.ini

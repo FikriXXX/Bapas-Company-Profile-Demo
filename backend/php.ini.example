@@ -1,0 +1,53 @@
+; ==============================================================================
+; php.ini produksi (contoh) - Bapas Jakarta Timur/Utara
+; VPS (nginx + PHP-FPM): taruh sebagai /etc/php/8.2/fpm/conf.d/99-bapas.ini
+; cPanel/shared hosting: lewat "MultiPHP INI Editor" atau .user.ini di webroot
+;   (open_basedir dan beberapa direktif PHP_INI_SYSTEM hanya bisa di php.ini/pool)
+; Salin lalu sesuaikan; berkas ini TIDAK dibaca otomatis.
+; ==============================================================================
+
+; --- Galat: jangan bocorkan stack trace, query, atau path ---
+display_errors = Off
+display_startup_errors = Off
+log_errors = On
+error_reporting = E_ALL & ~E_DEPRECATED & ~E_STRICT
+; error_log diatur aplikasi ke backend/logs/php_errors.log
+
+; --- Samarkan versi PHP ---
+expose_php = Off
+
+; --- Sesi ---
+session.use_strict_mode = 1
+session.use_only_cookies = 1
+session.use_trans_sid = 0
+session.cookie_httponly = 1
+session.cookie_secure = 1        ; hanya bila situs 100% HTTPS
+session.cookie_samesite = Lax    ; atau Strict
+session.sid_length = 48
+session.sid_bits_per_character = 6
+
+; --- Unggahan (selaras dengan batas aplikasi) ---
+; post_max_size HARUS <= client_max_body_size di nginx.conf.example (24m), dan
+; upload_max_filesize <= post_max_size. Ubah ketiganya bersamaan.
+file_uploads = On
+upload_max_filesize = 20M
+post_max_size = 24M
+max_file_uploads = 5
+
+; --- Fungsi berbahaya (HANYA untuk PHP-FPM / web) ---
+; Berkas ini untuk pool web saja (fpm/conf.d). php-cli (cron: backup_db, migrate,
+; rotate_encryption_key, purge_retention) membaca php.ini TERPISAH
+; (/etc/php/8.2/cli/php.ini) - JANGAN salin direktif ini ke sana. Di cPanel, set
+; per-situs lewat MultiPHP INI Editor, bukan php.ini global yang dipakai CLI.
+; Kode aplikasi saat ini tidak memanggil fungsi di bawah (dicek dengan grep).
+disable_functions = exec,passthru,shell_exec,system,proc_open,popen,pcntl_exec,show_source
+
+; Webhook keamanan memakai cURL, jadi allow_url_fopen aman dimatikan. Integrasi baru
+; (mis. Turnstile) memakai cURL juga, bukan file_get_contents.
+allow_url_fopen = Off
+allow_url_include = Off
+
+; --- open_basedir (rekomendasi) ---
+; Batasi PHP hanya ke folder aplikasi, folder sementara, dan folder kunci/backup
+; di luar webroot. Sesuaikan path dengan server.
+; open_basedir = /var/www/bapas:/tmp:/etc/bapas:/var/backups/bapas

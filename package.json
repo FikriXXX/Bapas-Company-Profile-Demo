@@ -1,0 +1,19 @@
+{
+  "name": "bapas-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n \"frontend,backend\" -c \"cyan,magenta\" \"npm --prefix frontend run dev\" \"node scripts/serve-backend.js\"",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "node scripts/serve-backend.js",
+    "build": "npm --prefix frontend run build",
+    "build:admin-css": "npm --prefix frontend exec -- tailwindcss -c admin-css/tailwind.admin.config.cjs -i admin-css/admin.src.css -o backend/admin/assets/admin.css --minify && npm --prefix frontend exec -- tailwindcss -c admin-css/tailwind.preview.config.cjs -i admin-css/preview.src.css -o backend/admin/assets/preview.css --minify"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

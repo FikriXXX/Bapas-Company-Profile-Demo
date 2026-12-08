@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profil - Bapas Jakarta Timur/Utara</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Batik Pattern Overlay */
+        .bg-batik-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230a1e42' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .bg-batik-pattern-light {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "border-subtle": "#D0D5DD",
+                        "on-background": "#191c1e",
+                        "surface-container-highest": "#e0e3e6",
+                        "on-secondary-fixed-variant": "#584400",
+                        "surface": "#f7f9fc",
+                        "tertiary": "#000616",
+                        "surface-variant": "#e0e3e6",
+                        "on-tertiary-container": "#7d879d",
+                        "surface-white": "#FFFFFF",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#bdc7de",
+                        "surface-bright": "#f7f9fc",
+                        "outline-variant": "#c5c6cf",
+                        "text-primary": "#101828",
+                        "inverse-surface": "#2d3133",
+                        "secondary-fixed": "#ffe08e",
+                        "surface-container": "#eceef1",
+                        "secondary": "#755b00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#051a3e",
+                        "primary-fixed": "#d9e2ff",
+                        "on-tertiary-fixed": "#111c2d",
+                        "tertiary-fixed": "#d9e3fb",
+                        "surface-container-low": "#f2f4f7",
+                        "outline": "#75777f",
+                        "surface-tint": "#4d5e85",
+                        "secondary-container": "#fed255",
+                        "primary": "#00061a",
+                        "on-surface-variant": "#44464e",
+                        "on-tertiary-fixed-variant": "#3d475a",
+                        "secondary-fixed-dim": "#ecc246",
+                        "inverse-on-surface": "#eff1f4",
+                        "on-primary-fixed-variant": "#35466c",
+                        "on-secondary-fixed": "#241a00",
+                        "on-secondary-container": "#735a00",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#7586b0",
+                        "on-surface": "#191c1e",
+                        "primary-container": "#0a1e42",
+                        "inverse-primary": "#b5c6f3",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "background": "#f7f9fc",
+                        "surface-dim": "#d8dadd",
+                        "tertiary-container": "#151f31",
+                        "primary-fixed-dim": "#b5c6f3",
+                        "surface-container-high": "#e6e8eb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "component-gap": "24px",
+                        "section-gap": "96px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-xl-mobile": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["30px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "label-lg": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "headline-xl-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-xl": ["36px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased">
+<!-- TopNavBar -->
+<div class="bg-primary-container text-on-primary py-2 px-margin-mobile md:px-margin-desktop text-sm">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+<div class="flex items-center gap-4 text-label-sm font-label-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Jalan Pembina I No. 2, Kelurahan Cipinang Muara, Kecamatan Jatinegara, Jakarta Timur</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">call</span> 021-8191641</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">mail</span> bapasjaktimut.dki@gmail.com</span>
+</div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm">
+<span class="">Bahasa Indonesia</span>
+<span class="text-on-primary-container">|</span>
+<span class="text-on-primary-container hover:text-on-primary cursor-pointer transition-colors">English</span>
+</div>
+</div>
+</div><nav class="bg-surface-container-lowest dark:bg-surface-container-lowest docked full-width top-0 border-b border-border-subtle flat no shadows sticky z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto h-20">
+<!-- Brand -->
+<div class="flex items-center gap-3 cursor-pointer" onclick="window.location.href='#'">
+<img alt="Bapas Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1GsMWjVsoUzZvhnvoukpPkou0200FUmUFiYZStf2L3Do2wz6QhEfq00qlj9E9tjg_U03MzBTU_N5giB4R46b8LoEXEISlXXukRp6U9wxFnnGYdAVwwmZGsS1Y2C6TFnlc3FCIomgHHl7EEkuGUKfyn1JcHxGOiYph_2bKkwCu6-p9j3rvxMpOAu2vU7YbLgSuVKBb7S9qN0pYviynMEn2uMdT-hV0h4vvUia-inxAiUbrjCWareHZ2eBBPEhiInrzcw"/>
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-on-primary-fixed">Bapas Jakarta Timur/Utara</span>
+</div>
+<!-- Nav Links (Desktop) -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary font-bold border-b-2 border-secondary pb-1" href="#profil">Profil</a>
+<a class="text-on-surface-variant font-label-lg hover:text-secondary-fixed-dim transition-colors duration-200" href="#layanan">Layanan</a>
+<a class="text-on-surface-variant font-label-lg hover:text-secondary-fixed-dim transition-colors duration-200" href="#informasi-publik">Informasi Publik</a>
+<a class="text-on-surface-variant font-label-lg hover:text-secondary-fixed-dim transition-colors duration-200" href="#publikasi">Publikasi</a>
+<a class="text-on-surface-variant font-label-lg hover:text-secondary-fixed-dim transition-colors duration-200" href="#pengaduan">Pengaduan</a>
+<a class="text-on-surface-variant font-label-lg hover:text-secondary-fixed-dim transition-colors duration-200" href="#kontak">Kontak</a>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4 text-primary dark:text-inverse-primary">
+<button class="hover:text-secondary-fixed-dim transition-colors duration-200"><span class="material-symbols-outlined">language</span></button>
+<button class="hover:text-secondary-fixed-dim transition-colors duration-200"><span class="material-symbols-outlined">search</span></button>
+<button class="md:hidden"><span class="material-symbols-outlined">menu</span></button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative bg-primary-container text-on-primary pt-24 pb-32 overflow-hidden bg-batik-pattern-light">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10 text-center">
+<h1 class="text-display-lg font-display-lg mb-6 md:text-headline-xl">Profil Institusi</h1>
+<p class="text-body-lg font-body-lg max-w-3xl mx-auto text-on-primary/90">
+                    Balai Pemasyarakatan Kelas I Jakarta Timur-Utara berkomitmen memberikan pelayanan prima dalam pembimbingan, pendampingan, dan pengawasan klien pemasyarakatan guna mendukung proses reintegrasi sosial yang sukses.
+                </p>
+</div>
+</section>
+<!-- Sejarah Section -->
+<section class="py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="text-headline-xl font-headline-xl text-primary-container mb-6">Sejarah Pembentukan</h2>
+<div class="space-y-4 text-body-lg font-body-lg text-on-surface-variant">
+<p>
+                                Balai Pemasyarakatan (Bapas) Kelas I Jakarta Timur-Utara memiliki sejarah panjang dalam pengabdiannya pada sistem peradilan pidana di Indonesia. Berdiri sejak tahun 1980, institusi ini awalnya dibentuk untuk menjawab kebutuhan akan pembimbingan kemasyarakatan yang terstruktur di wilayah administratif Jakarta Timur dan Jakarta Utara.
+                            </p>
+<p>
+                                Seiring dengan perkembangan sistem hukum yang semakin mengedepankan pendekatan keadilan restoratif dan reintegrasi sosial, peran Bapas Jakarta Timur-Utara terus berkembang. Dari sekadar instansi pengawas, kini bertransformasi menjadi pusat pembimbingan komprehensif yang mengawal klien pemasyarakatan sejak pra-adjudikasi hingga pasca-reintegrasi.
+                            </p>
+</div>
+</div>
+<div class="relative bg-surface-white p-4 rounded-xl shadow-sm border border-border-subtle rotate-2 hover:rotate-0 transition-transform duration-300">
+<div class="aspect-[4/3] bg-surface-container rounded-lg overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A historical black and white archival photograph of the Bapas Jakarta Timur Utara building in the 1980s. The architectural style reflects late 20th-century Indonesian government buildings. The image has a slight vintage grain and soft focus, conveying a sense of established history and institutional legacy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFqnRRpTE60lZJ_jf7kE6PME9F4di4YTsCef4FgEfeTBE2olnd-KfC2i_2_kEIumtmY_20E8sS00D2D_a8DT6HaJ9dMdkhFNfbY-9giVu_LM9WjpvwBL6p2Niff-XFHAUIV_lmFr8LzQNgCIRYVAglVteabNLbg8pdF3kc6B4LC_RpPbfUmXjiqZr0rGoVnZpQvRo7wWHzEr6chf13p7Bg-n5Rvax8TDGW3oNAAan_EDPO9k8KLlaz"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Visi & Misi Section -->
+<section class="py-section-gap bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="text-headline-xl font-headline-xl text-primary-container">Visi &amp; Misi</h2>
+<p class="text-body-lg font-body-lg mt-4 text-on-surface-variant max-w-2xl mx-auto">Landasan utama yang mengarahkan setiap langkah pengabdian kami kepada masyarakat.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Visi Card -->
+<div class="bg-surface-white border border-border-subtle rounded-xl p-10 hover:-translate-y-2 hover:shadow-lg hover:border-secondary transition-all duration-300 flex flex-col h-full relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-container/10 rounded-bl-[100px] -z-0"></div>
+<h3 class="text-headline-lg font-headline-lg text-primary-container mb-6 flex items-center gap-3 relative z-10">
+<span class="material-symbols-outlined text-secondary-container text-4xl" style="font-variation-settings: 'FILL' 1;">visibility</span>
+                            Visi
+                        </h3>
+<p class="text-body-lg font-body-lg text-on-surface-variant leading-relaxed relative z-10 flex-grow">
+                            "Mewujudkan Balai Pemasyarakatan Kelas I Jakarta Timur-Utara yang Profesional, Akuntabel, Sinergi, Transparan, dan Inovatif (PASTI) dalam Memberikan Pelayanan Hukum dan Hak Asasi Manusia di Bidang Pembimbingan Kemasyarakatan."
+                        </p>
+</div>
+<!-- Misi Card -->
+<div class="bg-surface-white border border-border-subtle rounded-xl p-10 hover:-translate-y-2 hover:shadow-lg hover:border-secondary transition-all duration-300 flex flex-col h-full relative overflow-hidden">
+<div class="absolute bottom-0 right-0 w-40 h-40 bg-secondary-container/5 rounded-tl-[100px] -z-0"></div>
+<h3 class="text-headline-lg font-headline-lg text-primary-container mb-6 flex items-center gap-3 relative z-10">
+<span class="material-symbols-outlined text-secondary-container text-4xl" style="font-variation-settings: 'FILL' 1;">flag</span>
+                            Misi
+                        </h3>
+<ul class="space-y-4 text-body-lg font-body-lg text-on-surface-variant relative z-10">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-container mt-1 shrink-0">check_circle</span>
+<span>Menyelenggarakan Penelitian Kemasyarakatan (Litmas) yang berkualitas, objektif, dan tepat waktu.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-container mt-1 shrink-0">check_circle</span>
+<span>Melaksanakan Pendampingan, Pembimbingan, dan Pengawasan yang humanis and berkelanjutan.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-container mt-1 shrink-0">check_circle</span>
+<span>Meningkatkan sinergi dengan Aparat Penegak Hukum (APH) dan Kelompok Masyarakat Peduli Pemasyarakatan (Pokmas Lipas).</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-container mt-1 shrink-0">check_circle</span>
+<span>Mengembangkan kapasitas Sumber Daya Manusia (SDM) dan pemanfaatan teknologi informasi dalam pelayanan.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Struktur Organisasi Section -->
+<section class="py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="text-headline-xl font-headline-xl text-primary-container">Profil Pimpinan</h2>
+<p class="text-body-lg font-body-lg mt-4 text-on-surface-variant max-w-2xl mx-auto">Dedikasi kepemimpinan dalam mewujudkan pelayanan prima pemasyarakatan.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+<!-- Kepala Bapas -->
+<div class="flex flex-col items-center">
+<div class="w-64 h-80 bg-surface-container rounded-xl overflow-hidden mb-6 shadow-sm border border-border-subtle p-2">
+<img alt="Kepala Bapas" class="w-full h-full object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida/AEtjO1VfAKbdxGRPdPv0ZdOvgCfrC_BH8mH87HT7STrDhrGcsgnHJLbHR38cVLOYHtacUMT79zGRdWrpWUunfSvf9i26FF0vrQerXFevxmJe2nwFe-DMZFyle4Fujg6sngtCrfshZiiFl4jRGozdEwva1tS1JIV7fdt9xYXu1AyJRLqpiNTuN3dh5qSsaQS7oReczC613PvJicZfxqSZXtcSdEO-z0gv2iz7xAqCwq8LS1s1T34FAT9n8yf1uhY"/>
+</div>
+<h4 class="text-headline-md font-headline-md text-primary-container text-center">NAMA KEPALA BAPAS</h4>
+<p class="text-label-lg font-label-lg text-secondary uppercase tracking-widest mt-2 text-center">Kepala Balai Pemasyarakatan</p>
+</div>
+<!-- Kepala Sub Bagian Tata Usaha -->
+<div class="flex flex-col items-center">
+<div class="w-64 h-80 bg-surface-container rounded-xl overflow-hidden mb-6 shadow-sm border border-border-subtle p-2">
+<img alt="Kepala Sub Bagian Tata Usaha" class="w-full h-full object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida/AEtjO1Um9wrM05YlOWX849tYO-pDIcKav_zaS8Qq_KKrqOx6nNfHDtH3yjGUHuBhKf6HpAdY32q7Dc2mGYZoBvNbZaxoyfddtc37fpkyoItgs8Ov2Cdzh9LB7FnQ7RfaRvxynHHbRBr2BY3_GczTRwu0ZqPJuwD5_RNbZB_DsEnz1ZHADSgPC47AhdZZtJl5greX2Iog-VvgpxbcbjiTyR6JAGGcX-6RRElON-RglFc6NZlhfzChwVpGYqZrZA"/>
+</div>
+<h4 class="text-headline-md font-headline-md text-primary-container text-center">NAMA KASUBAG TU</h4>
+<p class="text-label-lg font-label-lg text-secondary uppercase tracking-widest mt-2 text-center">Kepala Sub Bagian Tata Usaha</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-container dark:bg-primary-container text-on-primary dark:text-on-primary-container full-width bg-[#0A1E42]" id="kontak">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="h-[1px] w-full bg-on-primary-fixed-variant opacity-20"></div>
+</div>
+<!-- Stats Strip -->
+<div class="w-full px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-component-gap py-16">
+<!-- Brand & Contact -->
+<div class="md:col-span-2">
+<div class="flex items-center gap-3 mb-6">
+<img alt="Bapas Logo" class="h-12 w-auto brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO-Dfi-y2FYKOZ1Aj4dL__Sf6gskxDorLqY4-Dd7JErEXDoAUx7tbetscDugdZgBeAKV5GLqN99aPVIdBGg5rJ656BX6Ws8-Yvgya_O7RQWFjqmCi8x4Tikw0nOgixTB4RKsNsYxE27iyVn7wsFNpC-9OvlBDHobsjyaRhmj_bYYczVUoe3hS0swQJ5oVngGlVzYByvDh9Bd_-Ajo01JYGyEBprlsBT7mjS2o3h18Sizvl0Wy6Cj9SH9X5Tc3VbOikPw"/>
+<span class="text-headline-md font-headline-md font-bold text-on-primary">Bapas Jakarta Timur/Utara</span>
+</div>
+<p class="text-body-md font-body-md text-on-primary-container/80 mb-6 max-w-sm">Memberikan pelayanan bimbingan kemasyarakatan yang profesional, akuntabel, sinergi, transparan, dan inovatif.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-on-primary-fixed-variant flex items-center justify-center hover:bg-secondary hover:text-primary transition-colors cursor-pointer" href="#"><span class="material-symbols-outlined text-[20px]">share</span></a>
+<a class="w-10 h-10 rounded-full bg-on-primary-fixed-variant flex items-center justify-center hover:bg-secondary hover:text-primary transition-colors cursor-pointer" href="mailto:bapasjaktimut.dki@gmail.com"><span class="material-symbols-outlined text-[20px]">mail</span></a>
+</div>
+</div>
+<!-- Enhanced Links -->
+<div class="md:col-span-2">
+<h4 class="text-headline-md font-headline-md text-on-primary mb-6 border-b border-on-primary-fixed-variant pb-2">Akses Layanan &amp; Informasi Online</h4>
+<div class="grid grid-cols-2 gap-x-4 gap-y-3">
+<a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#silimbat">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> SILIMBAT
+                    </a>
+<a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#pengaduan-online">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> Pengaduan Online
+                    </a>
+<a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#jadwal">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> Jadwal Bimbingan
+                    </a>
+<a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#faq">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> FAQ
+                    </a>
+<a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#ppid">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> PPID
+                    </a>
+<a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#maklumat">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> Maklumat Pelayanan
+                    </a>
+<a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#regulasi">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> Regulasi &amp; Dasar Hukum
+                    </a>
+<a class="text-on-primary-container/80 text-label-sm font-label-sm hover:text-secondary-fixed transition-all outline-none focus:underline flex items-center gap-2 cursor-pointer" href="#survei">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> Survei Kepuasan Masyarakat
+                    </a>
+</div>
+</div>
+</div>
+<!-- Copyright -->
+<div class="bg-primary py-4 px-margin-mobile md:px-margin-desktop text-center">
+<span class="text-label-sm font-label-sm text-on-primary-container/60">© 2024 Balai Pemasyarakatan Jakarta Timur/Utara. Hak Cipta Dilindungi.</span>
+</div>
+</footer>
+</body></html>

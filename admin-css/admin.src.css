@@ -1,0 +1,28 @@
+@import "./fonts.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dulu <style> inline di header.php/login.php/dll. Dipindah ke sini agar CSP
+   panel admin tidak butuh 'unsafe-inline' untuk style. */
+@layer base {
+  body { font-family: 'Public Sans', sans-serif; }
+  :is(a, button):focus-visible { outline: 2px solid #B8901F; outline-offset: 2px; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #F5F6F8; }
+  ::-webkit-scrollbar-thumb { background: #D0D5DD; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #98A2B3; }
+}
+@layer components {
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal;
+    font-size: 18px; vertical-align: middle; line-height: 1; letter-spacing: normal;
+    text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal;
+    direction: ltr; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased;
+  }
+}
+/* Halaman 403 "IP tidak diizinkan" (auth.php), dulu style inline */
+.ip-blocked-body { font-family: sans-serif; background: #0A1E42; color: #fff; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+.ip-blocked-card { background: #fff; color: #1e293b; padding: 32px; border-radius: 12px; max-width: 420px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,.3); }
+.ip-blocked-card h2 { color: #0A1E42; margin-top: 0; }
+.ip-blocked-card p { color: #64748b; font-size: 14px; line-height: 1.5; }
