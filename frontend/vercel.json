@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://backend-production-ac2c931a.up.railway.app/api/:path*" },
+    { "source": "/uploads/:path*", "destination": "https://backend-production-ac2c931a.up.railway.app/uploads/:path*" },
+    { "source": "/admin/:path*", "destination": "https://backend-production-ac2c931a.up.railway.app/admin/:path*" },
+    { "source": "/((?!assets/|videos/|images/).*)", "destination": "/index.html" }
+  ]
+}
