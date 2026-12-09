@@ -33,6 +33,11 @@ function getDB(string $role = 'app'): PDO {
             PDO::ATTR_EMULATE_PREPARES   => false,
             PDO::MYSQL_ATTR_INIT_COMMAND => "SET time_zone = '+07:00'"
         ];
+        // DB terkelola (mis. TiDB Cloud) mewajibkan TLS: DB_SSL=1, DB_SSL_CA opsional.
+        if (envValue('DB_SSL') === '1') {
+            $options[PDO::MYSQL_ATTR_SSL_CA] = envValue('DB_SSL_CA', '/etc/ssl/certs/ca-certificates.crt');
+            $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+        }
 
         try {
             $pdo = new PDO($dsn, $user, $pass, $options);
