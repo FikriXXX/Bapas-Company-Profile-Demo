@@ -5,7 +5,8 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends libpng-dev libjpeg-dev libwebp-dev ca-certificates \
  && docker-php-ext-configure gd --with-jpeg --with-webp \
  && docker-php-ext-install -j"$(nproc)" gd pdo_mysql \
- && a2enmod rewrite headers expires deflate \
+ && rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.* \
+ && a2enmod mpm_prefork rewrite headers expires deflate \
  && rm -rf /var/lib/apt/lists/*
 
 COPY backend/php.ini.example /usr/local/etc/php/conf.d/99-bapas.ini

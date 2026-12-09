@@ -12,4 +12,7 @@ for d in uploads storage logs; do
   fi
 done
 chown -R www-data:www-data /data
+# Hanya satu MPM boleh aktif (prefork, wajib untuk mod_php).
+rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
+ls /etc/apache2/mods-enabled | grep -i mpm | sed "s/^/MPM-ENABLED: /"
 exec docker-php-entrypoint "$@"
